@@ -14,7 +14,9 @@
       "registryType": "npm",
       "identifier": "vibez-approval",
       "version": "0.1.0",
-      "transport": { "type": "stdio" },
+      "transport": {
+        "type": "stdio"
+      },
       "environmentVariables": [
         {
           "name": "VIBEZ_API_KEY",
@@ -28,6 +30,25 @@
           "description": "Names the agent, for auto-approve rules",
           "isRequired": false,
           "format": "string"
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://vibez.now/api/mcp",
+      "headers": [
+        {
+          "name": "x-api-key",
+          "description": "API key from Settings in Vibez.now",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "x-vibez-agent-name",
+          "description": "Names the agent, for auto-approve rules",
+          "isRequired": false
         }
       ]
     }

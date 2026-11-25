@@ -14,6 +14,14 @@ Works with any MCP client: Claude Code, Claude Desktop, Cursor, and others.
 claude mcp add vibez-approval -e VIBEZ_API_KEY=your-key -- npx -y vibez-approval
 ```
 
+Or connect to the hosted server, with nothing to install:
+
+```sh
+claude mcp add --transport http vibez-approval https://vibez.now/api/mcp --header "x-api-key: your-key" --header "x-vibez-agent-name: deploy-bot"
+```
+
+The hosted server has the same tools. One call waits at most 240 seconds whatever `wait_seconds` says. The `x-vibez-agent-name` header does what `VIBEZ_AGENT_NAME` does: it names the agent for auto-approve rules (up to 200 characters). Leave it out and rules see the source `mcp`. The name is part of the connection, not something the agent can set in a tool call, so an agent can't pass itself off as one your rules trust.
+
 For clients configured with JSON:
 
 ```json
